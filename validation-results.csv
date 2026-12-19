@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input: practice-data.csv, 160 records","All 12 team figures (records, target, actual, cost x 3 teams) equal the independent totals",12 of 12 match; max abs difference = 0,PASS,Validation!A12:F24 (detail table); SUMIFS_Summary!A3:H7
+T02,Missing or empty input (SYNTHETIC empty block),"0 records, totals 0, Achievement % = n/a, no division-by-zero error",records=0; target=0; achievement=n/a,PASS,Test_Empty sheet
+T03,"Constraint violation (SYNTHETIC rows: Finance team, negative cost, text, bad date, blank)",5 of 6 rows flagged CHECK; reconciliation difference <> 0 exposes the unknown team,5 of 6 flagged; target difference = -90,PASS,"Test_Violation sheet, column H and reconciliation rows"
+T04,Control-total reconciliation on real data,"Grand Total of team rows = independent SUM over Data (difference 0), 0 rows flagged","differences: 0, 0, 0, 0; flagged rows = 0",PASS,SUMIFS_Summary!A9:B12
+T05,SUMIFS vs Power Query output by team,Power Query table matches SUMIFS for all teams and all four measures,Comparison status: PENDING,PENDING,PQ_Team_Summary!I8:N13 - PENDING until the query is loaded in desktop Excel
